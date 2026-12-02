@@ -1,0 +1,470 @@
+
+/* =================================
+   1. GLOBAL RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #080817;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =================================
+   2. STAR CANVAS
+================================= */
+
+#starCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+
+/* =================================
+   3. AURORA BACKGROUND
+================================= */
+
+.aurora {
+    position: fixed;
+    inset: -30%;
+    z-index: -3;
+    filter: blur(65px);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.aurora-layer {
+    position: absolute;
+    width: 65%;
+    height: 65%;
+    border-radius: 50%;
+    opacity: 0.65;
+    mix-blend-mode: screen;
+    animation: auroraMove 14s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.layer-one {
+    background: radial-gradient(
+        circle,
+        #8045c7,
+        transparent 70%
+    );
+    top: 0;
+    left: 0;
+}
+
+.layer-two {
+    background: radial-gradient(
+        circle,
+        #c34d9d,
+        transparent 70%
+    );
+    right: 0;
+    top: 10%;
+    animation-delay: -5s;
+}
+
+.layer-three {
+    background: radial-gradient(
+        circle,
+        #267ca9,
+        transparent 70%
+    );
+    bottom: 0;
+    left: 20%;
+    animation-delay: -9s;
+}
+
+@keyframes auroraMove {
+    0% {
+        transform: translate(-8%, -5%) scale(0.9) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(10%, 8%) scale(1.2) rotate(15deg);
+    }
+
+    100% {
+        transform: translate(-5%, 12%) scale(1.1) rotate(-10deg);
+    }
+}
+
+
+/* =================================
+   4. BACKGROUND OVERLAY
+================================= */
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        transparent 20%,
+        #08081755 75%,
+        #080817 110%
+    );
+}
+
+
+/* =================================
+   5. MAIN CONTAINER
+================================= */
+
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    position: relative;
+    perspective: 1000px;
+}
+
+.hello-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    transform-style: preserve-3d;
+
+    animation: entrance 1.8s ease-out both;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.94);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+
+/* =================================
+   6. TOP TEXT
+================================= */
+
+.hello-container .kicker {
+    font-size: 12px;
+    font-weight: 400;
+
+    letter-spacing: 9px;
+    text-transform: uppercase;
+
+    color: #e1c9f5;
+
+    margin-bottom: 45px;
+
+    opacity: 0.85;
+
+    animation: captionGlow 4s ease-in-out infinite;
+}
+
+@keyframes captionGlow {
+    0%, 100% {
+        opacity: 0.65;
+        text-shadow: 0 0 5px #d7aaff33;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 15px #d7aaff99;
+    }
+}
+
+
+/* =================================
+   7. MAIN HELLO TEXT
+================================= */
+
+.hello-container h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(8px, 2.5vw, 32px);
+
+    font-size: clamp(65px, 13vw, 150px);
+    font-weight: 300;
+
+    letter-spacing: 0;
+
+    white-space: nowrap;
+    background: none;
+    color: white;
+
+    transform-style: preserve-3d;
+}
+
+
+/* Individual letters */
+
+.hello-container h1 span {
+    display: inline-block;
+
+    font-weight: 300;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 5%,
+        #f5e5ff 50%,
+        #d0aaff 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        0 0 8px #d9aaff66,
+        0 0 22px #c58cff44;
+
+    animation:
+        letterFloat 4s ease-in-out infinite,
+        letterGlow 4s ease-in-out infinite;
+
+    will-change: transform, filter;
+    transition: filter 0.4s ease;
+}
+
+
+/* Different animation timings */
+
+.hello-container h1 span:nth-child(1) {
+    animation-delay: 0s, 0s;
+}
+
+.hello-container h1 span:nth-child(2) {
+    animation-delay: 0.35s, 0.35s;
+}
+
+.hello-container h1 span:nth-child(3) {
+    animation-delay: 0.7s, 0.7s;
+}
+
+.hello-container h1 span:nth-child(4) {
+    animation-delay: 1.05s, 1.05s;
+}
+
+.hello-container h1 span:nth-child(5) {
+    animation-delay: 1.4s, 1.4s;
+}
+
+
+/* Floating movement */
+
+@keyframes letterFloat {
+    0%, 100% {
+        transform: translateY(0) rotateX(0deg);
+    }
+
+    25% {
+        transform: translateY(-8px) rotateX(3deg);
+    }
+
+    50% {
+        transform: translateY(-17px) rotateX(0deg);
+    }
+
+    75% {
+        transform: translateY(-7px) rotateX(-3deg);
+    }
+}
+
+
+/* Breathing glow */
+
+@keyframes letterGlow {
+    0%, 100% {
+        filter: brightness(0.95);
+    }
+
+    50% {
+        filter: brightness(1.3);
+    }
+}
+
+
+/* Hover effect */
+
+.hello-container h1 span:hover {
+    filter: brightness(1.5) drop-shadow(0 0 15px #e7c5ff);
+    cursor: default;
+}
+
+
+/* =================================
+   8. BOTTOM TEXT
+================================= */
+
+.hello-container p {
+    margin-top: 45px;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    letter-spacing: 9px;
+    text-transform: uppercase;
+
+    color: #ead8fa;
+
+    animation: bottomFloat 4s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+@keyframes bottomFloat {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.75;
+    }
+
+    50% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+
+/* =================================
+   9. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .hello-container h1 {
+        gap: 8px;
+        font-size: 16vw;
+    }
+
+    .hello-container .kicker {
+        font-size: 9px;
+        letter-spacing: 5px;
+        margin-bottom: 35px;
+    }
+
+    .hello-container p {
+        font-size: 9px;
+        letter-spacing: 5px;
+        margin-top: 35px;
+    }
+}
+
+
+/* =================================
+   10. REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hello-container,
+    .hello-container *,
+    .aurora-layer {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* =================================
+   ENHANCED MAGICAL LIGHT FIELD
+================================= */
+
+.magic-light {
+    position: fixed;
+
+    width: 520px;
+    height: 520px;
+
+    left: var(--mouse-x, 50%);
+    top: var(--mouse-y, 50%);
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    z-index: 0;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 210, 255, 0.20) 0%,
+        rgba(210, 140, 255, 0.16) 18%,
+        rgba(150, 100, 255, 0.09) 40%,
+        rgba(100, 80, 220, 0.035) 60%,
+        transparent 75%
+    );
+
+    filter: blur(12px);
+
+    mix-blend-mode: screen;
+
+    will-change: left, top;
+}
+
+/* A second, wider ambient halo */
+
+.magic-light::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(170, 110, 255, 0.09),
+        transparent 70%
+    );
+
+    animation: lightPulse 5s ease-in-out infinite;
+}
+
+@keyframes lightPulse {
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* Mobile adaptation */
+
+@media (max-width: 768px) {
+    .magic-light {
+        width: 320px;
+        height: 320px;
+    }
+}
+
+
